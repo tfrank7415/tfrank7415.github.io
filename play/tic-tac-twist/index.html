@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>Tic Tac Twist - Private Preview</title>
+    <title>Tic Tac Twist - Online Best of 3 Challenge</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       html, body {
@@ -19,8 +19,13 @@
       #root { display: flex; height: 100%; flex: 1; background-color: #070614; }
     </style>
   <link rel="icon" href="./favicon.ico"/>
-    <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#070614" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tic Tac Twist — You've Been Challenged to Best of 3!" />
+    <meta property="og:description" content="Tap to play a live tactical Best-of-3 match right in your browser or open the Tic Tac Twist app." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tic Tac Twist — Best of 3 Friend Challenge" />
+    <meta name="twitter:description" content="Place marks, swap cells with Twist Gates, and play live online — zero install needed!" />
     <script>(function(){try{var k='__ttt_probe__';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k);}catch(e){var m={};var s={getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null;},setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;},get length(){return Object.keys(m).length;}};try{Object.defineProperty(window,'localStorage',{value:s,configurable:true});}catch(_){}}})();</script>
   </head>
 
@@ -29,83 +34,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  
-
-    <div id="ttt-beta-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 20% 15%,rgba(0,245,255,0.10),transparent 45%),radial-gradient(circle at 80% 85%,rgba(255,0,127,0.10),transparent 45%),#070614;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#F8FAFC;">
-      <form id="ttt-beta-form" style="width:100%;max-width:360px;background:#110F29;border:1.5px solid #2B2660;border-radius:18px;padding:28px 24px;box-shadow:0 0 32px rgba(0,245,255,0.12);display:flex;flex-direction:column;gap:14px;">
-        <div style="font-size:11px;font-weight:900;letter-spacing:1.2px;color:#00F5FF;text-transform:uppercase;">Private Testing Preview</div>
-        <h1 style="margin:0;font-size:22px;font-weight:900;">Tic Tac Twist</h1>
-        <p style="margin:0;font-size:13px;line-height:1.5;color:#94A3B8;">Enter your testing passcode to unlock Online Best of 3.</p>
-        <input id="ttt-beta-input" type="password" autocomplete="current-password" placeholder="Passcode" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:11px;border:1.5px solid #2B2660;background:#070614;color:#F8FAFC;font-size:15px;outline:none;" />
-        <div id="ttt-beta-error" style="min-height:16px;font-size:12px;font-weight:700;color:#FF4D8D;"></div>
-        <button type="submit" style="width:100%;padding:12px 16px;border:0;border-radius:11px;background:#00F5FF;color:#070614;font-size:14px;font-weight:900;cursor:pointer;">Unlock Preview</button>
-      </form>
-    </div>
-    <script>
-      (function () {
-        var STORE_KEY = 'ttt_online_beta_unlocked_v1';
-        var SALT = "ttt-online-beta-v1:";
-        var EXPECTED = "6aabbf197ddcf3bf5599687241fe6d474dba9c6d1c5fb848d34e2b4b34ffa139";
-        var BUNDLE_SRC = "./_expo/static/js/web/AppEntry-b4da4bdc19f93b38639dcc17142371d7.js";
-        var gate = document.getElementById('ttt-beta-gate');
-        var form = document.getElementById('ttt-beta-form');
-        var input = document.getElementById('ttt-beta-input');
-        var err = document.getElementById('ttt-beta-error');
-
-        function loadApp() {
-          if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-          var s = document.createElement('script');
-          s.src = BUNDLE_SRC;
-          s.defer = true;
-          document.body.appendChild(s);
-        }
-
-        function toHex(buf) {
-          var bytes = new Uint8Array(buf);
-          var out = '';
-          for (var i = 0; i < bytes.length; i += 1) {
-            out += bytes[i].toString(16).padStart(2, '0');
-          }
-          return out;
-        }
-
-        try {
-          if (window.sessionStorage && window.sessionStorage.getItem(STORE_KEY) === EXPECTED) {
-            loadApp();
-            return;
-          }
-        } catch (_) {}
-
-        if (form) {
-          form.addEventListener('submit', function (ev) {
-            ev.preventDefault();
-            err.textContent = '';
-            var val = (input && input.value ? input.value : '').trim();
-            if (!val) {
-              err.textContent = 'Please enter the passcode.';
-              return;
-            }
-            if (!window.crypto || !window.crypto.subtle) {
-              err.textContent = 'HTTPS is required to verify your passcode.';
-              return;
-            }
-            var data = new TextEncoder().encode(SALT + val);
-            window.crypto.subtle.digest('SHA-256', data).then(function (digest) {
-              var hex = toHex(digest);
-              if (hex === EXPECTED) {
-                try { window.sessionStorage.setItem(STORE_KEY, EXPECTED); } catch (_) {}
-                loadApp();
-              } else {
-                err.textContent = 'Incorrect passcode.';
-                input.value = '';
-                input.focus();
-              }
-            }).catch(function () {
-              err.textContent = 'Could not verify passcode. Please try again.';
-            });
-          });
-        }
-      })();
-    </script>
-  </body>
+  <script src="./_expo/static/js/web/AppEntry-7f365cedc40f2029791a5d7bdb82c56d.js" defer></script>
+</body>
 </html>
