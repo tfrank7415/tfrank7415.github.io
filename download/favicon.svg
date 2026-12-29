@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00F5FF" />
+      <stop offset="100%" stop-color="#FF007F" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#070614" stroke="url(#rim)" stroke-width="2.4" />
+  <line x1="16" y1="6.2" x2="16" y2="25.8" stroke="#2E2868" stroke-width="1.5" />
+  <line x1="6.2" y1="16" x2="25.8" y2="16" stroke="#2E2868" stroke-width="1.5" />
+  <circle cx="16" cy="16" r="1.35" fill="#FFE66D" />
+  <path d="M6.8 6.8 L12.4 12.4 M12.4 6.8 L6.8 12.4" stroke="#00F5FF" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="22.4" cy="9.6" r="3.35" fill="none" stroke="#FF007F" stroke-width="2.6" />
+  <polygon points="10.9,18.2 6.5,22.9 9.4,22.9 8.3,26.8 12.7,21.9 9.8,21.9" fill="#FFD700" />
+  <polygon points="20.2,19.3 24.6,19.3 26.3,21.6 22.4,26.3 18.5,21.6" fill="#B0FF00" />
+  <path d="M19.1 21.6 L25.7 21.6 M20.6 19.6 L21.4 21.6 L22.4 25.5 M24.2 19.6 L23.4 21.6 L22.4 25.5" fill="none" stroke="#EEFFAA" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

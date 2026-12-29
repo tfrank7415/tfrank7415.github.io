@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Download Tic Tac Twist — iOS &amp; Android</title>
+    <meta name="description" content="Download Tic Tac Twist free on iOS and Android! Tactical neon strategy, 3D Tic Tac Cube, Tic Tac Pop match-3, Solo Adventure, and live Online Best of 3." />
+    <meta name="theme-color" content="#070614" />
+    <link rel="canonical" href="https://tictac-twist.com/download/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tictac-twist.com/download/" />
+    <meta property="og:title" content="Download Tic Tac Twist — Free on iOS &amp; Android" />
+    <meta property="og:description" content="Tap to get Tic Tac Twist on the App Store or Google Play — tactical neon strategy, 3D Cube, Tic Tac Pop &amp; live Online Duels!" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Download Tic Tac Twist — Free on iOS &amp; Android" />
+    <meta name="twitter:description" content="Tactical neon strategy, 3D Cube, Tic Tac Pop &amp; live Online Duels — free on iOS &amp; Android!" />
+    <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32x32.png?v=3" sizes="32x32" type="image/png" />
+    <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" />
+    <script>
+      (function () {
+        var IOS_URL = "https://apps.apple.com/app/id6849720703";
+        var PLAY_BASE = "https://play.google.com/store/apps/details?id=com.tictactwist.game";
+        var params;
+        try {
+          params = new URLSearchParams(window.location.search || '');
+        } catch (e) {
+          params = null;
+        }
+        var stay = params && params.get('stay') === '1';
+        var rawSrc = (params && params.get('src')) || 'qr_code';
+        var safeSrc = String(rawSrc).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'qr_code';
+        var androidUrl =
+          PLAY_BASE +
+          '&referrer=' +
+          encodeURIComponent('utm_source=' + safeSrc + '&utm_medium=redirect');
+
+        var ua = navigator.userAgent || '';
+        var isIPadOsDesktopUa =
+          navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1;
+        var isIos = /iPhone|iPad|iPod/i.test(ua) || isIPadOsDesktopUa;
+        var isAndroid = /Android/i.test(ua);
+
+        window.__TTT_DOWNLOAD_TARGETS = {
+          ios: IOS_URL,
+          android: androidUrl,
+          detectedOs: isIos ? 'ios' : isAndroid ? 'android' : 'desktop'
+        };
+
+        if (!stay) {
+          if (isIos) {
+            window.location.replace(IOS_URL);
+          } else if (isAndroid) {
+            window.location.replace(androidUrl);
+          }
+        }
+      })();
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: radial-gradient(circle at 18% 14%, rgba(0, 240, 255, 0.14), transparent 44%),
+          radial-gradient(circle at 84% 82%, rgba(255, 46, 147, 0.16), transparent 48%),
+          #070614;
+        color: #f4f6ff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: rgba(16, 15, 38, 0.92);
+        border: 1.5px solid rgba(0, 240, 255, 0.45);
+        border-radius: 22px;
+        padding: 28px 22px 24px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 240, 255, 0.14);
+      }
+      .icon {
+        width: 76px;
+        height: 76px;
+        border-radius: 18px;
+        margin: 0 auto 14px;
+        display: block;
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 0 22px rgba(0, 240, 255, 0.3);
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #00f0ff;
+        margin: 0 0 6px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: 0.6px;
+      }
+      h1 span {
+        color: #00f0ff;
+      }
+      .sub {
+        margin: 0 0 18px;
+        font-size: 13.5px;
+        line-height: 1.48;
+        color: #b7bede;
+      }
+      .status {
+        margin: 0 0 16px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #39ff14;
+        min-height: 18px;
+      }
+      .btn-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 13px;
+        font-size: 14.5px;
+        font-weight: 900;
+        text-decoration: none;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+      .btn:active {
+        transform: scale(0.985);
+      }
+      .btn-ios {
+        background: #00f0ff;
+        color: #070614;
+      }
+      .btn-android {
+        background: #39ff14;
+        color: #070614;
+      }
+      .btn-web {
+        background: rgba(255, 46, 147, 0.16);
+        border: 1.5px solid #ff2e93;
+        color: #ff69b4;
+        margin-top: 2px;
+      }
+      .foot {
+        margin: 18px 0 0;
+        font-size: 11.5px;
+        color: #828ab0;
+      }
+      .foot a {
+        color: #a6b0da;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="icon" src="./apple-touch-icon.png?v=3" alt="Tic Tac Twist app icon" />
+      <p class="eyebrow">Free Mobile Arcade Strategy</p>
+      <h1>TIC TAC <span>TWIST</span></h1>
+      <p class="sub">
+        Tactical Twist Gates, 3D Tic Tac Cube, 100+ Tic Tac Pop stages, Solo Adventure &amp; Live Online Best of 3.
+      </p>
+      <p id="redirect-status" class="status" aria-live="polite"></p>
+      <div class="btn-stack">
+        <a id="btn-ios" class="btn btn-ios" href="https://apps.apple.com/app/id6849720703">
+          Download on the App Store
+        </a>
+        <a id="btn-android" class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.tictactwist.game&amp;referrer=utm_source%3Dqr_code%26utm_medium%3Dredirect">
+          Get it on Google Play
+        </a>
+        <a class="btn btn-web" href="https://tictac-twist.com/play/tic-tac-twist/">
+          Play Online Best of 3 in Browser
+        </a>
+      </div>
+      <noscript>
+        <p class="foot">JavaScript is disabled — pick your store above to install Tic Tac Twist.</p>
+      </noscript>
+      <p class="foot">
+        <a href="https://tictac-twist.com/tic-tac-twist-legal/privacy.html">Privacy</a>
+        &middot;
+        <a href="https://tictac-twist.com/tic-tac-twist-legal/terms.html">Terms</a>
+      </p>
+    </main>
+    <script>
+      (function () {
+        var t = window.__TTT_DOWNLOAD_TARGETS;
+        if (!t) return;
+        var androidBtn = document.getElementById('btn-android');
+        if (androidBtn && t.android) {
+          androidBtn.setAttribute('href', t.android);
+        }
+        var statusEl = document.getElementById('redirect-status');
+        if (!statusEl) return;
+        if (t.detectedOs === 'ios') {
+          statusEl.textContent = 'Opening the Apple App Store… tap below if it does not open automatically.';
+        } else if (t.detectedOs === 'android') {
+          statusEl.textContent = 'Opening Google Play… tap below if it does not open automatically.';
+        } else {
+          statusEl.textContent = 'Choose your platform below to download Tic Tac Twist:';
+        }
+      })();
+    </script>
+  </body>
+</html>
